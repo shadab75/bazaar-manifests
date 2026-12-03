@@ -1,0 +1,28 @@
+
+name: Bazaar Manifest CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate app manifests
+        run: bash scripts/check.sh
+
+      - name: Print repository and commit information
+        run: |
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          echo "Repository: ${GITHUB_REPOSITORY}"
+          echo "Commit: ${SHORT_SHA}"
